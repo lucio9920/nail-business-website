@@ -25,16 +25,22 @@
                 Nail Studio
             </div>
 
-            <button class="menu-toggle" aria-label="Open navigation">
+           <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="mobile-navigation">
     ☰
 </button>
 
-            <div class="nav-links">
+            <div class="nav-links" id="mobile-navigation">
     <a href="#home">Home</a>
     <a href="#services">Services</a>
     <a href="#about">About</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#location">Location</a>
+    <a href="#policies">Policies</a>
 </div>
         </nav>
     </header>
@@ -44,18 +50,31 @@
   <main>
 
     <!-- Home -->
-    <section id="home" class="hero">
+   <!-- Home -->
+<section id="home" class="hero">
+
+    <div class="hero-content">
+        <p class="hero-eyebrow">WELCOME TO</p>
+
         <h1>Get Nailed Studio</h1>
 
-        <p>
+        <p class="hero-tagline">
             Make your vision come to life.
         </p>
 
         <a href="#booking" class="button">
             Book Here
         </a>
-    </section>
+    </div>
 
+    <div class="hero-image">
+        <img
+            src="images/studio-window.JPG"
+            alt="Warm interior of Get Nailed Studio with an iridescent window"
+        >
+    </div>
+
+</section>
 
    <!-- Studio / Philosophy -->
 <section id="studio" class="studio">
@@ -66,9 +85,12 @@
         <h2>Nails with intention.</h2>
 
         <p class="section-intro">
-            A non-toxic, HEMA-free nail studio focused on
-            natural nail health, thoughtful cuticle care,
-            and detailed gel artistry.
+           <p class="section-intro">
+    A cozy, welcoming space dedicated to thoughtful nail care,
+    detailed gel artistry, and self-expression.
+    Every service is tailored to you, using primarily
+    TPO- and HEMA-free, allergy-conscious products.
+</p>
                </p>
     </div>
 
@@ -91,38 +113,35 @@
         </div>
     </div>
 
-    <div class="studio-features">
+  <div class="studio-features">
 
-        <div class="feature">
-            <h3>Non-Toxic</h3>
-
-            <p>
-                Thoughtfully selected products and a clean,
-                elevated environment.
-            </p>
-        </div>
-
-
-        <div class="feature">
-            <h3>HEMA-Free</h3>
-
-            <p>
-                Gel-focused services with an emphasis on
-                thoughtful product choices.
-            </p>
-        </div>
-
-
-        <div class="feature">
-            <h3>Natural Nail Care</h3>
-
-            <p>
-                Expert cuticle care and a focus on supporting
-                your natural nail journey.
-            </p>
-        </div>
-
+    <div class="feature">
+        <h3>Thoughtful Products</h3>
+        <p>
+            Primarily TPO- and HEMA-free, allergy-conscious
+            products selected with care.
+        </p>
     </div>
+
+    <div class="feature">
+        <h3>Detailed Nail Care</h3>
+        <p>
+            From precise cuticle work to gel artistry,
+            every service is tailored to your nails
+            and your needs.
+        </p>
+    </div>
+
+    <div class="feature">
+        <h3>Your Appointment, Your Vibe</h3>
+        <p>
+            Come unwind, enjoy your favorite music,
+            or request a silent appointment.
+            This is your time to relax.
+        </p>
+    </div>
+
+</div>
 
 </section>
 
@@ -229,56 +248,95 @@
 
         </div>
 
-            <!-- Nail Art Guide -->
-    <div class="nail-art-guide">
-
-        <div class="guide-heading">
-            <p class="eyebrow">NAIL ART GUIDE</p>
-            <h2>Which tier is your vision?</h2>
-            <p>
-                Use these examples as a general guide when
-                choosing the nail art tier for your appointment.
-            </p>
-        </div>
-
-        <div class="tier-board">
-
-            <article class="tier-card">
-                <span class="pin" aria-hidden="true"></span>
-                <p class="tier-number">01</p>
-                <h3>Tier One</h3>
-                <p>15 min · $15</p>
-            </article>
-
-            <article class="tier-card">
-                <span class="pin" aria-hidden="true"></span>
-                <p class="tier-number">02</p>
-                <h3>Tier Two</h3>
-                <p>30 min · $25</p>
-            </article>
-
-            <article class="tier-card">
-                <span class="pin" aria-hidden="true"></span>
-                <p class="tier-number">03</p>
-                <h3>Tier Three</h3>
-                <p>45 min · $35</p>
-            </article>
-
-            <article class="tier-card">
-                <span class="pin" aria-hidden="true"></span>
-                <p class="tier-number">04</p>
-                <h3>Tier Four</h3>
-                <p>1+ hr · $45+</p>
-            </article>
-
-        </div>
-
-    </div>
-    
-    </div>
+           
 
 
     <!-- Service Notes -->
+
+    <!-- Nail Art Lookbook -->
+<div class="nail-lookbook">
+
+    <div class="lookbook-heading">
+        <p class="eyebrow">NAIL ART GUIDE</p>
+        <h2>Find Your Nail Art Tier</h2>
+        <p>
+            Not sure which tier fits your vision?
+            Explore the examples below, and feel free
+            to send me your inspiration pictures if
+            you need help choosing!
+        </p>
+    </div>
+
+    <div class="lookbook-grid">
+
+        <figure class="lookbook-item">
+            <a href="images/tier_one.jpeg"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View full-size Tier One nail art examples">
+                <img src="images/tier_one.jpeg"
+                     alt="Tier One nail art examples including chrome, cat eye, and simple designs"
+                     loading="lazy">
+            </a>
+            <figcaption>
+                <h3>Tier One</h3>
+                <p>15 min · $15</p>
+            </figcaption>
+        </figure>
+
+        <figure class="lookbook-item">
+            <a href="images/tier_two.jpeg"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View full-size Tier Two nail art examples">
+                <img src="images/tier_two.jpeg"
+                     alt="Tier Two examples including aura nails, blooming gel, and detailed accents"
+                     loading="lazy">
+            </a>
+            <figcaption>
+                <h3>Tier Two</h3>
+                <p>30 min · $25</p>
+            </figcaption>
+        </figure>
+
+        <figure class="lookbook-item">
+            <a href="images/tier_three.jpeg"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View full-size Tier Three nail art examples">
+                <img src="images/tier_three.jpeg"
+                     alt="Tier Three examples including 3D gel and mix-and-match nail designs"
+                     loading="lazy">
+            </a>
+            <figcaption>
+                <h3>Tier Three</h3>
+                <p>45 min · $35</p>
+            </figcaption>
+        </figure>
+
+        <figure class="lookbook-item">
+            <a href="images/tier_four.jpeg"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View full-size Tier Four nail art examples">
+                <img src="images/tier_four.jpeg"
+                     alt="Tier Four examples featuring elaborate, intricate nail art"
+                     loading="lazy">
+            </a>
+            <figcaption>
+                <h3>Tier Four</h3>
+                <p>1+ hr · $45+</p>
+            </figcaption>
+        </figure>
+
+    </div>
+
+    <p class="lookbook-note">
+        Tap or click any image to view it at full size.
+    </p>
+
+</div>
+
     <div class="service-notes">
 
         <p>
@@ -294,7 +352,7 @@
         </p>
 
         <p>
-            Complimentary Gel fix within 7 days.
+            Complimentary Gel fix within 5 days.
         </p>
 
     </div>
@@ -319,7 +377,40 @@
             <h2>Meet the artist behind Get Nailed Studio.</h2>
 
             <p>
-                Artist biography will go here.
+                <p>
+    Hi, I'm Adriana! I'm a licensed gel-only manicure and pedicure
+    specialist in Richardson, TX, and the artist behind Get Nailed
+    Studio. I started doing nails in 2020, when pandemic boredom
+    and a need for a creative outlet turned into a passion and
+    then a career.
+</p>
+
+<p>
+    For the past year, I've specialized in soft gel, hard gel,
+    and dry pedicures. I'm also building my skills in Russian
+    manicure and pedicure, a precise, detail-focused technique
+    known for its clean finish and long-lasting results.
+    The learning never ends, so I regularly deepen my knowledge
+    of nail products and formulations through research and
+    courses on new and advanced topics.
+</p>
+
+<p>
+    I work exclusively with gel, using primarily TPO- and
+    HEMA-free, allergy-conscious products. That also means
+    no harsh "nail salon smell," just a calm, clean space.
+</p>
+
+<p>
+    When you visit, you can expect a relaxing space where
+    you feel heard and can unwind while I work on your hands
+    with techniques specifically catered to you and your needs.
+</p>
+
+<p>
+    Thank you so much for choosing to work with me.
+    I can't wait to meet you!
+</p>
             </p>
 
         </div>
@@ -439,18 +530,131 @@
 </div>
 </section>
 
-    <!-- Booking -->
-    <section id="booking" class="booking">
-        <h2>Ready to Book?</h2>
+<!-- Studio Policies -->
+<section id="policies" class="policies">
 
-        <p>
-            Booking information will go here.
+    <div class="section-heading">
+        <p class="eyebrow">BEFORE YOUR APPOINTMENT</p>
+        <h2>Studio Policies</h2>
+        <p class="section-intro">
+            Welcome to Get Nailed Studio! I can't wait to bring
+            your nail vision to life. To help make every appointment
+            smooth and enjoyable, please review the following
+            policies before booking.
         </p>
+    </div>
 
-       <a href="#booking" class="button">
-    Book Here
-</a>
-    </section>
+    <div class="policies-list">
+
+        <details>
+            <summary>Appointments &amp; Deposits</summary>
+            <ul>
+                <li>A $25 non-refundable deposit is required to secure your appointment.</li>
+                <li>Your deposit will be applied toward your total service cost.</li>
+                <li>The remaining balance is due at the end of your appointment.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Cancellations &amp; Rescheduling</summary>
+            <ul>
+                <li>Life happens! If you need to reschedule, please provide at least 12 hours' notice so your deposit can be transferred to your new appointment.</li>
+                <li>Cancellations made with less than 12 hours' notice may result in forfeiture of your deposit.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Late Arrivals</summary>
+            <ul>
+                <li>Please arrive on time to enjoy your full service.</li>
+                <li>Running behind? Send me a text as soon as possible, and I'll do my best to accommodate you.</li>
+                <li>Late arrivals may require a shortened service or rescheduling. Deposits are not refunded for appointments missed due to tardiness.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Health, Safety &amp; Studio Vibes</summary>
+            <ul>
+                <li>Please let me know about any relevant medical conditions, allergies, or infections that may affect your service.</li>
+                <li>For everyone's safety, services may be declined in the presence of nail infections, open wounds, or contagious conditions.</li>
+                <li>To maintain a peaceful environment, please attend your appointment solo unless we've arranged for a guest in advance.</li>
+                <li>Prefer a quiet appointment? No problem! Silent appointments are always welcome. If you'd rather watch a movie, enjoy a show, or listen to your favorite playlist, I'm happy to help set that up on my iPad.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Nail Art &amp; Satisfaction</summary>
+            <ul>
+                <li>Your vision matters! If you're unsure which nail art tier to book, feel free to send me your inspiration photos, and I'll help you choose the right option.</li>
+                <li>If something isn't quite right with your nails, please contact me within 5 days of your appointment for a complimentary fix. After that, additional charges may apply.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Removal of Other Artists' Work</summary>
+            <ul>
+                <li>I'm happy to remove nail products applied by another artist. Please specify the type of product on your nails (gel, acrylic, dip, etc.) when booking.</li>
+                <li>If the product differs from what was disclosed, additional removal charges may apply.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Payments</summary>
+            <ul>
+                <li>Cash, credit/debit cards, and digital payments are accepted.</li>
+                <li>Tips are always appreciated, but never expected!</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Let's Connect</summary>
+            <ul>
+                <li>Email: <a href="mailto:getnailedxadriana@gmail.com">getnailedxadriana@gmail.com</a></li>
+                <li>Instagram: <a href="https://www.instagram.com/getnailedbydri/" target="_blank" rel="noopener noreferrer">@getnailedbydri</a></li>
+            </ul>
+        </details>
+
+    </div>
+
+    <p class="policies-footer">
+        By booking an appointment, you acknowledge and agree
+        to the studio policies above.
+        Thank you for supporting my small business. See you soon! ✨
+    </p>
+
+</section>
+
+
+    <!-- Booking -->
+  <!-- Booking -->
+<section id="booking" class="booking">
+
+    <p class="eyebrow">READY FOR YOUR NEXT SET?</p>
+
+    <h2>Let's Make It Happen.</h2>
+
+    <p class="booking-intro">
+        Have a nail vision in mind? Send me a DM on Instagram
+        to book your appointment or ask about nail art tiers.
+        I can't wait to hear from you!
+    </p>
+
+    <a href="https://www.instagram.com/getnailedbydri/"
+       class="button"
+       target="_blank"
+       rel="noopener noreferrer">
+        Message Me on Instagram
+    </a>
+
+    <p class="booking-note">
+        Appointments are arranged through Instagram DM.
+        A $25 deposit is required to secure your spot.
+        Please review the
+        <a href="#policies">Studio Policies</a>
+        before booking.
+    </p>
+
+</section>
 
 
 </main>

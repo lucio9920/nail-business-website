@@ -4,10 +4,7 @@
 
 html {
     scroll-behavior: smooth;
-}
-
-* {
-    box-sizing: border-box;
+    scroll-padding-top: 85px;
 }
 
 /* =========================
@@ -132,58 +129,64 @@ nav {
     opacity: 0.6;
 }
 
-/* =========================
-   General Sections
-   ========================= */
-
-section {
-    min-height: 100vh;
-    padding: 100px 20px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-}
-
-section h2 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-}
-
 
 /* =========================
    Home / Hero
    ========================= */
 
 .hero {
-    background-image:
-        linear-gradient(
-            rgba(20, 35, 25, 0.35),
-            rgba(20, 35, 25, 0.35)
-        ),
-        url("images/hero-background.jpg");
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    min-height: calc(100vh - 80px);
+    padding: 0;
 
-    color: white;
+    background-color: var(--cream);
+    color: var(--black);
+    text-align: left;
 }
 
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: clamp(40px, 7vw, 110px);
+}
+
+.hero-eyebrow {
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--teal);
+}
 
 .hero h1 {
-    font-size: 4rem;
-    margin-bottom: 10px;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    line-height: 0.95;
+    margin: 20px 0;
 }
 
-.hero p {
+.hero-tagline {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 1.6rem;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
     font-style: italic;
-    font-weight: 400;
+    margin: 0 0 35px;
+}
+
+.hero-image {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 
@@ -282,6 +285,62 @@ section h2 {
 .feature p {
     line-height: 1.7;
 }
+
+/* =========================
+   Studio Showcase
+   ========================= */
+
+.studio-showcase {
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 70px;
+
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    align-items: stretch;
+}
+
+.studio-photo {
+    min-height: 550px;
+    overflow: hidden;
+}
+
+.studio-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.studio-quote {
+    padding: 60px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background-color: var(--teal);
+    color: var(--cream);
+    text-align: left;
+}
+
+.studio-script {
+    margin: 0 0 15px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.7rem;
+    font-style: italic;
+}
+
+.studio-statement {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+}
+
+
 /* =========================
    Services
    ========================= */
@@ -361,105 +420,82 @@ section h2 {
     margin: 6px 0;
 }
 
+
 /* =========================
-   Nail Art Guide
+   Nail Art Lookbook
    ========================= */
 
-.nail-art-guide {
+.nail-lookbook {
     width: 100%;
     max-width: 1100px;
-    margin: 20px auto 80px;
-    padding: 70px 50px;
-
-    background-color: var(--sage);
+    margin: 70px auto;
+    padding: 0;
 }
 
-.guide-heading {
+.lookbook-heading {
     max-width: 650px;
-    margin: 0 auto 55px;
+    margin: 0 auto 50px;
+    text-align: center;
 }
 
-.guide-heading h2 {
-    margin: 0 0 15px;
-
+.lookbook-heading h2 {
     font-size: clamp(2.8rem, 5vw, 4.5rem);
-    line-height: 0.95;
-}
-
-.guide-heading > p:last-child {
-    max-width: 520px;
-    margin: 0 auto;
-}
-
-.tier-board {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.tier-card {
-    position: relative;
-
-    min-height: 300px;
-    padding: 55px 25px 30px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-
-    background-color: var(--cream);
-
-    text-align: left;
-
-    box-shadow: 4px 6px 15px rgba(23, 23, 23, 0.12);
-}
-
-.tier-card:nth-child(odd) {
-    transform: rotate(-1deg);
-}
-
-.tier-card:nth-child(even) {
-    transform: rotate(1deg);
-}
-
-.pin {
-    position: absolute;
-    top: 18px;
-    left: 50%;
-
-    width: 13px;
-    height: 13px;
-
-    background-color: var(--black);
-    border-radius: 50%;
-
-    transform: translateX(-50%);
-
-    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
-}
-
-.tier-number {
-    margin: 0 0 auto;
-
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 3rem;
-    font-style: italic;
-}
-
-.tier-card h3 {
-    margin: 0;
-
-    font-size: 2rem;
     line-height: 1;
+    margin: 10px 0 20px;
 }
 
-.tier-card > p:last-child {
-    margin: 10px 0 0;
+.lookbook-heading > p:last-child {
+    line-height: 1.8;
+}
 
+.lookbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 30px;
+    align-items: start;
+}
+
+.lookbook-item {
+    margin: 0;
+    min-width: 0;
+    padding: 15px;
+    background-color: var(--white);
+    box-shadow: 3px 5px 18px rgba(23, 23, 23, 0.08);
+}
+
+.lookbook-item a {
+    display: block;
+}
+
+.lookbook-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.lookbook-item figcaption {
+    padding: 20px 10px 10px;
+    text-align: left;
+}
+
+.lookbook-item h3 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.lookbook-item figcaption p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.lookbook-note {
+    margin: 35px auto 0;
     font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: var(--muted);
+    text-align: center;
 }
+
 
 /* =========================
    About the Artist
@@ -611,6 +647,104 @@ section h2 {
     border: 0;
     display: block;
 }
+
+/* =========================
+   Studio Policies
+   ========================= */
+
+.policies {
+    background-color: var(--cream);
+    color: var(--black);
+}
+
+.policies .section-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.policies .section-heading h2 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+}
+
+.policies-list {
+    width: 100%;
+    max-width: 850px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+}
+
+.policies-list details {
+    border-bottom: 1px solid var(--border);
+}
+
+.policies-list summary {
+    position: relative;
+    padding: 25px 45px 25px 10px;
+    cursor: pointer;
+    list-style: none;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 500;
+}
+
+/* Hide the default browser arrow */
+.policies-list summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom plus sign */
+.policies-list summary::after {
+    content: "+";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--teal);
+}
+
+/* Change plus to minus when expanded */
+.policies-list details[open] summary::after {
+    content: "−";
+}
+
+.policies-list summary:hover {
+    color: var(--teal);
+}
+
+.policies-list summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.policies-list ul {
+    margin: 0;
+    padding: 0 35px 25px 35px;
+}
+
+.policies-list li {
+    margin-bottom: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.policies-list a {
+    color: var(--teal);
+    text-underline-offset: 4px;
+}
+
+.policies-footer {
+    max-width: 650px;
+    margin: 55px auto 0;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+
 /* =========================
    Booking
    ========================= */
@@ -630,6 +764,33 @@ section h2 {
 .booking .button:hover {
     background-color: transparent;
     color: var(--cream);
+}
+
+/* Booking - Additional Styling */
+
+.booking-intro {
+    max-width: 580px;
+    margin: 0 auto 35px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.booking-note {
+    max-width: 550px;
+    margin: 35px auto 0;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.booking-note a {
+    color: var(--cream);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.booking-note a:hover {
+    color: var(--butter);
 }
 
 
@@ -738,27 +899,6 @@ footer {
         gap: 20px;
     }
 
-/* Nail Art Guide */
-
-.nail-art-guide {
-    padding: 55px 20px;
-}
-
-.tier-board {
-    grid-template-columns: 1fr;
-    gap: 25px;
-}
-
-.tier-card {
-    width: 100%;
-    min-height: 220px;
-}
-
-.tier-card:nth-child(odd),
-.tier-card:nth-child(even) {
-    transform: none;
-}
-
     /* Portfolio */
 
     .portfolio-grid {
@@ -777,30 +917,7 @@ footer {
 
     /* Studio Features */
 
-        /* Studio Showcase */
-.studio-showcase {
-    width: 100%;
-    max-width: 1100px;
-    height: 560px;
-    margin-bottom: 70px;
-
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    align-items: stretch;
-}
-
-.studio-photo {
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-}
-    .studio-quote {
-        padding: 45px 30px;
-    }
-
-    .studio-statement {
-        font-size: 2.8rem;
-    }
+        
 
 .studio-showcase {
     width: 100%;
@@ -856,6 +973,24 @@ footer {
     letter-spacing: -0.04em;
 }
 
+/* Studio Showcase - Mobile */
+
+.studio-showcase {
+    grid-template-columns: 1fr;
+    margin-bottom: 50px;
+}
+
+.studio-photo {
+    min-height: 350px;
+}
+
+.studio-quote {
+    padding: 45px 30px;
+}
+
+.studio-statement {
+    font-size: 2.8rem;
+}
 
 .studio-features {
     flex-direction: column;
@@ -893,5 +1028,74 @@ footer {
         flex-direction: column;
         gap: 20px;
     }
+
+/* Studio Policies - Mobile */
+
+.policies-list summary {
+    padding: 22px 40px 22px 5px;
+}
+
+.policies-list ul {
+    padding: 0 20px 25px 25px;
+}
+
+.policies-footer {
+    margin-top: 40px;
+
+
+    
+}
+
+
+/* Hero - Mobile */
+
+.hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+}
+
+.hero-content {
+    padding: 75px 25px 55px;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 12vw, 5rem);
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Nail Art Lookbook - Mobile */
+
+.nail-lookbook {
+    margin: 50px auto;
+}
+
+.lookbook-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.lookbook-item {
+    padding: 10px;
+}
+
+.lookbook-heading {
+    margin-bottom: 35px;
+}
+
+.lookbook-item figcaption {
+    padding: 15px 10px 10px;
+}
 
 }
