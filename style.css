@@ -134,25 +134,37 @@ nav {
    Home / Hero
    ========================= */
 
-.hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+ .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+    padding: 60px 20px;
 
-    min-height: calc(100vh - 80px);
-    padding: 0;
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.40),
+            rgba(0, 0, 0, 0.40)
+        ),
+        url("images/studio-hero.jpg");
 
-    background-color: var(--cream);
-    color: var(--black);
-    text-align: left;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--cream);
+    text-align: center;
 }
 
 .hero-content {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    align-items: flex-start;
-
-    padding: clamp(40px, 7vw, 110px);
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 850px;
 }
 
 .hero-eyebrow {
@@ -162,6 +174,25 @@ nav {
     letter-spacing: 3px;
     color: var(--teal);
 }
+
+.hero .hero-eyebrow,
+.hero h1,
+.hero .hero-tagline {
+    color: var(--cream);
+}
+
+.hero .button {
+    background-color: var(--cream);
+    color: var(--black);
+}
+
+.hero .button:hover {
+    background-color: var(--sage);
+    color: var(--black);
+}
+
+
+
 
 .hero h1 {
     font-size: clamp(3.5rem, 6vw, 6.5rem);
@@ -176,18 +207,6 @@ nav {
     margin: 0 0 35px;
 }
 
-.hero-image {
-    min-width: 0;
-    overflow: hidden;
-}
-
-.hero-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
 
 
 /* =========================
@@ -289,40 +308,40 @@ nav {
 /* =========================
    Studio Showcase
    ========================= */
-
 .studio-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
     max-width: 1100px;
-    margin-bottom: 70px;
-
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
-    align-items: stretch;
+    margin: 0 auto 70px;
 }
 
 .studio-photo {
-    min-height: 550px;
+    width: 100%;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .studio-photo img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    height: auto;
 }
 
 .studio-quote {
-    padding: 60px 45px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 40px 25px;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
 
     background-color: var(--teal);
     color: var(--cream);
-    text-align: left;
+    text-align: center;
 }
 
 .studio-script {
@@ -335,11 +354,11 @@ nav {
 .studio-statement {
     margin: 0;
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(2.5rem, 4vw, 4.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: center;
 }
-
 
 /* =========================
    Services
@@ -498,6 +517,53 @@ nav {
 
 
 /* =========================
+   Color Collection
+   ========================= */
+
+.color-collection {
+    width: 100%;
+    max-width: 1100px;
+    margin: 80px auto;
+}
+
+.color-collection-heading {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.color-collection-heading h2 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin: 10px 0 20px;
+}
+
+.color-collection-heading > p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.color-collection-image {
+    width: 100%;
+    overflow: hidden;
+}
+
+.color-collection-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.color-collection-caption {
+    margin: 20px auto 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
+
+/* =========================
    About the Artist
    ========================= */
 
@@ -516,19 +582,16 @@ nav {
 
 .about-image {
     flex: 1;
-    height: 500px;
+    min-width: 0;
     overflow: hidden;
 }
 
 .about-image img {
     width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
+    height: auto;
     display: block;
 }
+
 .about-text {
     flex: 1;
 }
@@ -554,11 +617,14 @@ nav {
 
 
 .portfolio-grid {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
 
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 250px;
 
     gap: 20px;
@@ -566,6 +632,8 @@ nav {
 
 .portfolio-item {
     overflow: hidden;
+    min-width: 0;
+    min-height: 0;
 }
 
 .portfolio-item img {
@@ -579,13 +647,218 @@ nav {
 
     transition: transform 0.5s ease;
 }
+
 .portfolio-item:hover img {
     transform: scale(1.04);
 }
 
 .portfolio-large {
+    grid-column: span 2;
     grid-row: span 2;
 }
+
+.portfolio-wide {
+    grid-column: span 2;
+}
+
+/* Individual portfolio image positioning */
+
+.portfolio-item img[src$="IMG_1705.jpg"] {
+    object-position: center 25%;
+}
+
+.portfolio-item img[src$="IMG_4549.jpg"] {
+    object-position: center 70%;
+}
+
+.portfolio-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.portfolio-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 16px 30px;
+
+    background: transparent;
+    border: 1px solid var(--black);
+    color: var(--black);
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.portfolio-toggle:hover {
+    background-color: var(--black);
+    color: var(--cream);
+}
+
+.portfolio-toggle span {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* Additional Portfolio Gallery */
+
+.portfolio-more {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 250px;
+    gap: 20px;
+}
+
+.portfolio-more[hidden] {
+    display: none;
+}
+
+/* =========================
+   PORTFOLIO LIGHTBOX
+========================= */
+
+.portfolio-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 60px 80px;
+    box-sizing: border-box;
+    border: none;
+
+    background-color: rgba(18, 18, 18, 0.97);
+    color: var(--cream);
+    overflow: hidden;
+}
+
+.portfolio-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Photograph */
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    min-height: 0;
+}
+
+#lightbox-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - 80px);
+    min-height: 0;
+    object-fit: contain;
+}
+
+/* Photograph Caption */
+
+.lightbox-content figcaption {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#lightbox-caption {
+    margin: 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+#lightbox-counter {
+    margin: 8px 0 0;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 2px;
+}
+
+/* Lightbox Controls */
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    color: var(--cream);
+
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    opacity: 0.5;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 25px;
+    font-size: 2.5rem;
+}
+
+.lightbox-prev {
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Clickable Portfolio Photographs */
+
+.portfolio-item img {
+    cursor: zoom-in;
+}
+
+
 /* =========================
    Location
    ========================= */
@@ -633,6 +906,13 @@ nav {
 
 .location-details p {
     line-height: 1.6;
+}
+
+.hours-note {
+    font-size: 0.8rem;
+    font-style: italic;
+    max-width: 260px;
+    margin-top: 15px;
 }
 
 .map-container {
@@ -899,110 +1179,125 @@ footer {
         gap: 20px;
     }
 
-    /* Portfolio */
+   /* Portfolio - Mobile */
 
-    .portfolio-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 220px;
-    }
-
-    .portfolio-large {
-        grid-column: span 2;
-        grid-row: span 2;
-    }
-
-    .portfolio-tall {
-        grid-row: span 2;
-    }
-
-    /* Studio Features */
-
-        
-
-.studio-showcase {
-    width: 100%;
-    max-width: 1100px;
-    margin-bottom: 70px;
-
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
-    align-items: stretch;
+.portfolio-grid,
+.portfolio-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(140px, 42vw, 280px);
+    gap: 12px;
+    padding: 0;
 }
 
-.studio-photo {
-    min-height: 550px;
-    overflow: hidden;
+.portfolio-large {
+    grid-column: span 2;
+    grid-row: span 2;
 }
 
-.studio-photo img {
+.portfolio-wide {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.portfolio-more {
+    margin-top: 12px;
+}
+
+.portfolio-more .portfolio-item:last-child {
+    grid-column: span 2;
+}
+
+.portfolio-actions {
+    margin-top: 35px;
+}
+
+.portfolio-toggle {
+    padding: 14px 24px;
+    font-size: 0.75rem;
+    gap: 15px;
+}
+
+  /* Portfolio Lightbox - Mobile */
+
+.portfolio-lightbox {
+    padding: 65px 12px 85px;
+    height: 100dvh;
+}
+
+.lightbox-content {
     width: 100%;
     height: 100%;
-    display: block;
-
-    object-fit: cover;
-    object-position: center;
 }
 
-.studio-quote {
-    padding: 60px 45px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    background-color: var(--teal);
-    color: var(--cream);
-
-    text-align: left;
+#lightbox-image {
+    max-width: 100%;
+    max-height: calc(100% - 90px);
 }
 
-.studio-script {
-    margin: 0 0 15px;
-
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 1.7rem;
-    font-style: italic;
+.lightbox-close {
+    top: 10px;
+    right: 12px;
 }
 
-.studio-statement {
-    margin: 0;
-
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(2.5rem, 4vw, 4.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
+.lightbox-prev,
+.lightbox-next {
+    top: auto;
+    bottom: 15px;
+    transform: none;
+    font-size: 1.5rem;
 }
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+.lightbox-content figcaption {
+    margin-top: 15px;
+    padding: 0 10px;
+}
+
+#lightbox-caption {
+    font-size: 0.8rem;
+}
+
+#lightbox-counter {
+    font-size: 0.7rem;
+}
+
+        
 
 /* Studio Showcase - Mobile */
 
 .studio-showcase {
-    grid-template-columns: 1fr;
     margin-bottom: 50px;
 }
 
-.studio-photo {
-    min-height: 350px;
+.studio-quote {
+    padding: 30px 20px;
 }
 
-.studio-quote {
-    padding: 45px 30px;
+.studio-script {
+    font-size: 1.4rem;
 }
 
 .studio-statement {
-    font-size: 2.8rem;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
 }
+
+/* Studio Features - Mobile */
 
 .studio-features {
     flex-direction: column;
     width: 100%;
 }
 
-.studio-feature {
-    width: 100%;
-    max-width: 100%;
+.feature {
     padding: 30px 20px;
 }
-
 
 
     /* Location */
@@ -1050,8 +1345,9 @@ footer {
 /* Hero - Mobile */
 
 .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
+    min-height: 75vh;
+    padding: 60px 20px;
+    background-position: 65% center;
 }
 
 .hero-content {
@@ -1063,18 +1359,6 @@ footer {
 .hero h1 {
     font-size: clamp(3.5rem, 12vw, 5rem);
 }
-
-.hero-image {
-    width: 100%;
-    height: auto;
-}
-
-.hero-image img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
 /* Nail Art Lookbook - Mobile */
 
 .nail-lookbook {
