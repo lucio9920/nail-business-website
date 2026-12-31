@@ -147,7 +147,7 @@ nav {
             rgba(0, 0, 0, 0.40),
             rgba(0, 0, 0, 0.40)
         ),
-        url("images/studio-hero.jpg");
+        url("images/studio-hero.JPG");
 
     background-size: cover;
     background-position: center;
@@ -514,6 +514,7 @@ nav {
     color: var(--muted);
     text-align: center;
 }
+
 
 
 /* =========================
